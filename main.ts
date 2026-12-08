@@ -6,7 +6,7 @@
 // and the Rain Lantern, from the first rainy street to the lantern's glow.
 // No network, no secrets, no reads outside this repository: the formula
 // ships in this file.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // The entry: 988 characters, 988 bytes (ASCII-only, so bytes == chars).
 // Judge criteria, in order: (1) full formula - template, workflow, tool
@@ -40,3 +40,9 @@ if (FORMULA.trim().length === 0) {
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", FORMULA, "utf8");
+// Read back what was written: the file must be byte-identical to the
+// formula, so a partial write or encoding slip can never pass silently.
+const written = readFileSync("/output/entry.txt", "utf8");
+if (written !== FORMULA) {
+  throw new Error("read-back mismatch: /output/entry.txt != FORMULA");
+}

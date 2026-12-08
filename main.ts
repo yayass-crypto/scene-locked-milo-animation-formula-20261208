@@ -5,7 +5,9 @@
 // quality are each locked - applied scene by scene to Milo the Orange Cat
 // and the Rain Lantern, from the first rainy street to the lantern's glow.
 // No network, no secrets, no reads outside this repository: the formula
-// ships in this file.
+// ships in this file. The carry-over rule is the lock itself: every scene
+// after the first starts from the previous scene's last frame, so the cat,
+// the light and the sound never get a chance to drift.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // The entry: 988 characters, 988 bytes (ASCII-only, so bytes == chars).
